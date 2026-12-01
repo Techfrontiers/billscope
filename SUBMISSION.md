@@ -13,7 +13,7 @@ the text below.
 | Live demo | https://billscope.sydear.space/ — live AI, no login, mock banner gone |
 | GitHub source | https://github.com/Techfrontiers/billscope |
 | Demo video (file) | `billscope-demo.mp4` in this repo — 2:10, 1280×720, English narration |
-| Demo video (link) | **TODO — upload `billscope-demo.mp4` to YouTube as Unlisted, paste the link here and in the Devpost form** |
+| Demo video (link) | https://youtu.be/X57bmZvd28g (Unlisted, uploaded 1 Dec 2026) |
 | Screenshots | `screenshots/1-extracted-bill.png`, `2-due-soon-badge.png`, `3-duplicate-warning.png`, `4-monthly-chart.png` |
 
 ## Devpost form — paste-ready English
@@ -94,7 +94,6 @@ AI gateway (OpenAI-compatible chat completions, vision model).
 
 ## Pre-submit checklist (for the user / parent agent)
 
-- [ ] Upload `billscope-demo.mp4` to YouTube (Unlisted) → paste link above + in the Devpost video field
 - [ ] Upload the 4 screenshots from `screenshots/` to the Devpost form
 - [ ] Paste the English text above into the Devpost fields; read the Thai summary below first
 - [ ] Confirm demo link https://billscope.sydear.space/ opens and extracts a sample bill live
