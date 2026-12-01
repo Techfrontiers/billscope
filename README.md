@@ -3,7 +3,7 @@
 **Your bills, read only when you say so.**
 
 - **Live Demo (live AI, no login):** https://billscope.sydear.space/
-- **Demo Video (2:10, English):** [`billscope-demo.mp4`](billscope-demo.mp4)
+- **Demo Video (2:10, English):** [Watch on YouTube (Unlisted)](https://youtu.be/X57bmZvd28g) · file: [`billscope-demo.mp4`](billscope-demo.mp4)
 - **Competition:** Built for **SLAY HACKS 2026** (online, solo).
 
 ![BillScope live extraction](screenshots/1-extracted-bill.png)
