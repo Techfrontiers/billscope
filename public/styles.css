@@ -85,7 +85,7 @@ button { font-size: 1rem; padding: 10px 18px; border-radius: 8px; cursor: pointe
 .due-item:last-child { border-bottom: none; }
 
 /* Round 3: monthly spending chart (plain SVG, no library) */
-.chart-svg { width: 100%; max-height: 240px; height: auto; display: block; }
+.chart-svg { width: 100%; height: auto; max-height: 240px; display: block; }
 .chart-bar rect { fill: #9db8cf; cursor: pointer; }
 .chart-bar:hover rect { fill: #6f97b8; }
 .chart-bar.selected rect { fill: #123a5c; }
