@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BillScope — Your bills, read only when you say so</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23123a5c'/%3E%3Ctext x='16' y='23' font-size='20' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='bold'%3EB%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <h1>BillScope</h1>
+  <p class="tagline">Your bills, read only when you say so.</p>
+</header>
+
+<main>
+  <section class="card privacy" id="privacyCard">
+    <div class="switch-row">
+      <div>
+        <strong>AI reading</strong>
+        <p class="muted" id="switchHelp">When ON, a bill image you upload is sent to <b>your own gateway</b> and read by AI. Nothing else is ever read.</p>
+      </div>
+      <label class="switch" title="Turn AI reading on or off">
+        <input type="checkbox" id="aiSwitch" checked>
+        <span class="slider"></span>
+      </label>
+    </div>
+    <p class="status" id="aiStatus">AI reading is <b>ON</b> — uploads go to your own gateway only.</p>
+    <p class="status mock" id="mockBanner" hidden>Demo mode — no gateway key is configured, so sample bills return clearly-marked mock readings. Set <code>BILLSCOPE_GATEWAY_KEY</code> for live AI reading.</p>
+  </section>
+
+  <section class="card" id="uploadCard">
+    <h2>Add a bill</h2>
+    <p class="muted">Upload a photo or scan of a bill — from LINE, email, WhatsApp, anywhere. BillScope reads only the images you send here. It never touches your inbox.</p>
+    <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Upload a bill image">
+      <p class="dz-big">Drop a bill image here, paste it, or click to choose a file</p>
+      <p class="muted">PNG or JPG, up to 10 MB</p>
+      <input type="file" id="fileInput" accept="image/png,image/jpeg" hidden>
+    </div>
+    <p class="muted">Try a sample:
+      <button class="linklike" data-sample="bill-electric.png">electric bill</button> ·
+      <button class="linklike" data-sample="bill-internet.png">internet bill</button> ·
+      <button class="linklike" data-sample="bill-rent.png">rent receipt</button>
+    </p>
+    <p class="error" id="uploadError" hidden></p>
+  </section>
+
+  <section class="card" id="resultCard" hidden>
+    <h2>What the AI read</h2>
+    <p class="muted" id="sourceNote"></p>
+    <div class="result-grid">
+      <img id="previewImg" alt="The bill image you uploaded" class="preview">
+      <form id="billForm">
+        <label>Amount
+          <input type="number" step="0.01" min="0" id="fAmount" required>
+        </label>
+        <label>Currency
+          <input type="text" id="fCurrency" maxlength="3" required>
+        </label>
+        <label>Due date
+          <input type="date" id="fDue" required>
+        </label>
+        <label>What is this bill for?
+          <input type="text" id="fDesc" maxlength="120" required>
+        </label>
+        <label>Tag
+          <select id="fTag">
+            <option>Rent</option>
+            <option>Utilities</option>
+            <option>Internet</option>
+            <option>Subscription</option>
+            <option>Healthcare</option>
+            <option>Other</option>
+          </select>
+        </label>
+        <p class="muted small" id="tagHint"></p>
+        <label>Why is it paid? <span class="muted small">(one plain line)</span>
+          <input type="text" id="fReason" maxlength="200">
+        </label>
+        <p class="muted small">Check the values against the image — AI can misread. Fix anything wrong, including the tag and reason, before saving.</p>
+        <button type="submit" class="primary" id="saveBtn">Save bill</button>
+        <button type="button" class="secondary" id="discardBtn">Discard</button>
+      </form>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Your bills <span class="muted small" id="billCount"></span></h2>
+    <div id="dueSoonSection" hidden>
+      <h3>Due soon <span class="muted small" id="dueSoonCount"></span></h3>
+      <ul class="bills" id="dueSoonList"></ul>
+    </div>
+    <ul class="bills" id="billList"></ul>
+    <p class="muted" id="emptyMsg">No bills saved yet. Add your first bill above.</p>
+    <button type="button" class="secondary small" id="clearBtn">Clear all saved bills</button>
+  </section>
+
+  <section class="card" id="chartCard">
+    <h2>Monthly spending</h2>
+    <p class="muted small">Totals by the month each bill is due. Click a bar to see that month's breakdown by tag.</p>
+    <div id="chartWrap"></div>
+    <div id="tagBreakdown"></div>
+    <p class="muted" id="chartEmpty" hidden>No bills saved yet — add a bill to see your monthly spending.</p>
+  </section>
+
+  <footer class="muted small">
+    BillScope — SLAY HACKS 2026. Bills are read only when you upload
+    them and AI reading is ON. Saved bills stay in this browser only. Tags on
+    saved bills are computed on this device when AI is off — nothing is
+    uploaded just to tag a bill. Due dates, paid status and the monthly chart
+    are computed on this device too.
+  </footer>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
